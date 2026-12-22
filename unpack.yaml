@@ -1,0 +1,40 @@
+# Enrichment configuration of Carabiner Systems.
+#
+# unpack reads this file when it generates the SBOM of any repository of
+# the organization, and writes these values on the document and on its top
+# level component. A repository adds to them, or replaces them, in a
+# .unpack.yaml at its top, except for the fields under "locked".
+#
+# Format, fields and variables:
+# https://github.com/carabiner-dev/unpack/blob/main/docs/enrichment.md
+
+document:
+  authors:
+    - "Organization: Carabiner Systems, Inc"
+
+component:
+  supplier: "Organization: Carabiner Systems, Inc"
+  copyright: Copyright Carabiner Systems, Inc
+
+  references:
+    website: https://carabiner.dev
+    documentation: ${REPOSITORY_URL}#readme
+    issue-tracker: ${REPOSITORY_URL}/issues
+
+    # Not written for a commit with no tag.
+    release-notes: ${REPOSITORY_URL}/releases/tag/${TAG}
+    release-history: ${REPOSITORY_URL}/releases
+
+    # One security policy for every repository of the organization.
+    security-policy:
+      url: https://github.com/carabiner-dev/.github/blob/main/SECURITY.md
+      comment: Security policy of Carabiner Systems, for all its repositories
+    security-contact: mailto:security@carabiner.dev
+
+# Who supplies the software and where to report a vulnerability are the
+# organization's to say, not each repository's.
+locked:
+  - supplier
+  - document.authors
+  - references.security-policy
+  - references.security-contact
